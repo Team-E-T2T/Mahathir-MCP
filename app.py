@@ -10,28 +10,28 @@ HTML_FOLDER = "html_files"
 def get_metadata():
     result = []
 
-    # 👉 folder-ல இருக்கும் files loop
+    # folder files loop
     for file in os.listdir(HTML_FOLDER):
 
-        # 👉 only html files
+        # only html files
         if file.endswith(".html"):
 
             path = os.path.join(HTML_FOLDER, file)
 
-            # 👉 file open
+            # file open
             with open(path, "r", encoding="utf-8") as f:
                 soup = BeautifulSoup(f, "html.parser")
 
-                # 👉 title extract
+                # title extract
                 title = soup.title.string if soup.title else "No Title"
 
-                # 👉 result store
+                # result store
                 result.append({
                     "file_name": file,
                     "title": title
                 })
 
-    # 👉 output return
+    # output return
     return jsonify(result)
 
 if __name__ == "__main__":
